@@ -202,8 +202,11 @@ export class PrismaGuestRepository implements IGuestRepository {
 
       const [guests, total] = await Promise.all([
         prisma.guests.findMany({
-          where: { invitation_id: invitationId },
-          orderBy: { created_at: "desc" },
+         where: { invitation_id: invitationId },
+         orderBy: [
+            { created_at: "desc" },
+            { id: "desc" },        // tie-breaker supaya urutan selalu unik
+          ],
           skip,
           take: pageSize,
         }),
