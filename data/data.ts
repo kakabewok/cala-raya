@@ -33,11 +33,11 @@ const faqs = [
   },
   {
     q: "Berapa lama pembuatan undangan digital custom?",
-    a: "Pembuatan undangan digital memakan waktu 5-7 hari kerja setelah semua data diterima lengkap.",
+    a: "Pembuatan undangan digital memakan waktu 1-3 hari kerja setelah semua data diterima lengkap.",
   },
   {
     q: "Berapa lama pembuatan website?",
-    a: "Pembuatan website paling cepat memakan waktu 2-3 minggu tergantung kompleksitas fitur dan jumlah halaman yang diinginkan.",
+    a: "Pembuatan website paling cepat memakan waktu 1-3 minggu tergantung kompleksitas fitur dan jumlah halaman yang diinginkan.",
   },
   {
     q: "Apakah undangan digital dan website bisa revisi?",
@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "Apakah bisa custom tema undangan?",
-    a: "bisa banget, kami menyediakan custom tema undangan sesuai dengan keinginan.",
+    a: "Sangat bisa, kami menyediakan custom tema undangan sesuai dengan keinginan.",
   },
   {
     q: "Bagaimana cara pembayaran?",
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     q: "Bagaimana cara menyebarkan undangan?",
-    a: "Undangan dibagikan melalui halaman admin yang kami sediakan. Anda akan mendapatkan akun khusus untuk mengelola dan membagikan link undangan kepada tamu melalui Whatsapp, Instagram dan lainnya.",
+    a: "Undangan dibagikan melalui halaman admin yang kami sediakan. Kamu akan mendapatkan akun khusus untuk mengelola dan membagikan link undangan kepada tamu melalui WhatsApp, Instagram dan lainnya.",
   },
   {
     q: "Berapa lama masa berlaku undangan?",
@@ -76,6 +76,16 @@ const navLinks = [
 ];
 
 const portfolios = [
+  {
+    title: "Web Porto Rangga Djoned",
+    description:
+      "Web portofolio Creative Director Rangga Djoned dengan integrasi CMS untuk pengelolaan karya dan data project yang dinamis.",
+    product: "Website",
+    type: "Website Portofolio",
+    image:
+      "https://res.cloudinary.com/dk16ng09n/image/upload/v1796789750/personal/web-porto/radjo2_eeba1w.png",
+    url: "https://ranggadjoned.com/",
+  },
   {
     title: "Qatia Rent",
     description:
@@ -249,7 +259,6 @@ const portfolios = [
       "https://res.cloudinary.com/dk16ng09n/image/upload/v1766314384/personal/web-porto/ikhsan_tasya_vnqmcd.png",
     url: "https://calaraya.vercel.app/ihksan-tasya?id=n4cBkO",
   },
-
   {
     title: "Dinna & Hudha",
     description: "",
@@ -268,14 +277,14 @@ const portfolios = [
       "https://res.cloudinary.com/dk16ng09n/image/upload/v1778410709/personal/web-porto/rike_t7xvt0.png",
     url: "https://calaraya.vercel.app/fajar-rike?id=nliBqA",
   },
-  {
-    title: "Calapos",
-    description: "Transaction Management - Inventory Tracking - Sales Reporting - Real-time Dashboard - Receipt Printing",
-    product: "Website",
-    type: "Point of Sales",
-    image: "https://res.cloudinary.com/dk16ng09n/image/upload/v1778410956/personal/web-porto/ss_pos_x6jwv7.png",
-    url: "https://calapos.shop",
-  },
+  // {
+  //   title: "Calapos",
+  //   description: "Transaction Management - Inventory Tracking - Sales Reporting - Real-time Dashboard - Receipt Printing",
+  //   product: "Website",
+  //   type: "Point of Sales",
+  //   image: "https://res.cloudinary.com/dk16ng09n/image/upload/v1778410956/personal/web-porto/ss_pos_x6jwv7.png",
+  //   url: "https://calapos.shop",
+  // },
   {
     title: "Nadiah & Haris",
     description: "",
@@ -303,6 +312,25 @@ const portfolios = [
       "https://res.cloudinary.com/dk16ng09n/image/upload/v1781266431/personal/web-porto/hans_gdbrfm.png",
     url: "https://calaraya.vercel.app/fancy-hans?id=rYrTKLV",
   },
+  {
+    title: "Edo & Ulya",
+    description: "",
+    product: "Undangan Digital",
+    type: "Magazine",
+    image:
+      "https://res.cloudinary.com/dk16ng09n/image/upload/v1796787804/personal/web-porto/edo-ulya-maroon_be7ezz.png",
+    url: "https://calaraya.vercel.app/edo-ulya?id=EvQcJx5",
+  },
+  {
+    title: "Ola & Vickry",
+    description: "",
+    product: "Undangan Digital",
+    type: "Maroon Custom",
+    image:
+      "https://res.cloudinary.com/dk16ng09n/image/upload/v1796788310/personal/web-porto/ola-vickry-maroon_bezsmf.png",
+    url: "https://calaraya.vercel.app/ola-vickry?id=MEEueXO",
+  },
+
 ];
 
 const reviews = [
@@ -535,7 +563,7 @@ const websiteServices = [
       "Optimal di perangkat mobile",
       "Statistik pengunjung",
     ],
-    priceStart: "Rp 400rb",
+    priceStart: "Rp 200rb",
     popular: false,
   },
   {
@@ -550,7 +578,7 @@ const websiteServices = [
       "Performa cepat",
       "CMS Admin Panel",
     ],
-    priceStart: "Rp 500rb",
+    priceStart: "Rp 400rb",
     popular: false,
   },
   {
@@ -564,7 +592,7 @@ const websiteServices = [
       "Pelacakan pesanan",
       "Multi pengguna/admin",
     ],
-    priceStart: "Rp 1.5jt",
+    priceStart: "Rp 1jt",
     popular: true,
   },
   {
@@ -577,7 +605,7 @@ const websiteServices = [
       "Notifikasi aplikasi ",
       "Tampilan mudah digunakan ",
     ],
-    priceStart: "Rp 2jt",
+    priceStart: "Rp 1jt",
     popular: false,
   },
 ];

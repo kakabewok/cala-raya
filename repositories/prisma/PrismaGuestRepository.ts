@@ -18,7 +18,7 @@ export class PrismaGuestRepository implements IGuestRepository {
     try {
       const guests = await prisma.guests.findMany({
         where: { invitation_id: invitationId },
-        orderBy: { created_at: "desc" },
+       orderBy: [{ created_at: "desc" }, { id: "desc" }],
       });
 
       return guests as unknown as Guest[];
