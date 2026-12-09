@@ -1,12 +1,12 @@
 "use client";
 
 import { contact, socialMedia } from "@/data/data";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 export default function IGFooter() {
-  const igUrl =
-    socialMedia.find((s) => s.href.includes("instagram"))?.href ||
-    "https://www.instagram.com/calarayaproject";
+  // const igUrl =
+  //   socialMedia.find((s) => s.href.includes("instagram"))?.href ||
+  //   "https://www.instagram.com/calarayaproject";
 
   return (
     <footer

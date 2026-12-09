@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { BadgeCheck, Send, MessageCircle } from "lucide-react";
+import { BadgeCheck, Send } from "lucide-react";
 import { faqs, CONTACT_PERSON } from "@/data/data";
 
 export default function ChatFaq() {

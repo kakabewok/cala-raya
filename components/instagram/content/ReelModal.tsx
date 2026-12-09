@@ -9,8 +9,7 @@ import {
   ExternalLink,
   Send,
   BadgeCheck,
-  Film,
-  Sparkles,
+  Film
 } from "lucide-react";
 import { CONTACT_PERSON } from "@/data/data";
 import { PortfolioReel } from "@/types/instagram";
