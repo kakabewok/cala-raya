@@ -91,16 +91,14 @@ export default function SideNav({
               scrollTo("tabs-section");
             }}
             type="button"
-            className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-colors cursor-pointer group ${
-              activeTab === "grid"
-                ? "bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold"
-                : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900"
-            }`}
+            className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-colors cursor-pointer group ${activeTab === "grid"
+              ? "bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold"
+              : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900"
+              }`}
           >
             <Grid3X3
-              className={`w-6 h-6 shrink-0 group-hover:scale-105 transition-transform ${
-                activeTab === "grid" ? "stroke-[2.5] text-[#0095F6]" : "stroke-[1.8]"
-              }`}
+              className={`w-6 h-6 shrink-0 group-hover:scale-105 transition-transform ${activeTab === "grid" ? "stroke-[2.5] text-[#0095F6]" : "stroke-[1.8]"
+                }`}
             />
             <span className="hidden xl:inline text-[15px] tracking-tight">
               Koleksi Tema
@@ -114,16 +112,14 @@ export default function SideNav({
               scrollTo("tabs-section");
             }}
             type="button"
-            className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-colors cursor-pointer group ${
-              activeTab === "reels"
-                ? "bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold"
-                : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900"
-            }`}
+            className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-colors cursor-pointer group ${activeTab === "reels"
+              ? "bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold"
+              : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900"
+              }`}
           >
             <Film
-              className={`w-6 h-6 shrink-0 group-hover:scale-105 transition-transform ${
-                activeTab === "reels" ? "stroke-[2.5] text-[#0095F6]" : "stroke-[1.8]"
-              }`}
+              className={`w-6 h-6 shrink-0 group-hover:scale-105 transition-transform ${activeTab === "reels" ? "stroke-[2.5] text-[#0095F6]" : "stroke-[1.8]"
+                }`}
             />
             <span className="hidden xl:inline text-[15px] tracking-tight">
               Portofolio Reels
@@ -137,16 +133,14 @@ export default function SideNav({
               scrollTo("tabs-section");
             }}
             type="button"
-            className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-colors cursor-pointer group ${
-              activeTab === "tagged"
-                ? "bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold"
-                : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900"
-            }`}
+            className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-colors cursor-pointer group ${activeTab === "tagged"
+              ? "bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-stone-100 font-bold"
+              : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900"
+              }`}
           >
             <MessageSquareHeart
-              className={`w-6 h-6 shrink-0 group-hover:scale-105 transition-transform ${
-                activeTab === "tagged" ? "stroke-[2.5] text-[#0095F6]" : "stroke-[1.8]"
-              }`}
+              className={`w-6 h-6 shrink-0 group-hover:scale-105 transition-transform ${activeTab === "tagged" ? "stroke-[2.5] text-[#0095F6]" : "stroke-[1.8]"
+                }`}
             />
             <span className="hidden xl:inline text-[15px] tracking-tight">
               Ulasan Klien
@@ -154,7 +148,7 @@ export default function SideNav({
           </button>
 
           {/* 5. Paket Harga */}
-          <button
+          {/* <button
             onClick={() => scrollTo("harga-section")}
             type="button"
             className="flex items-center gap-4 px-3 py-3 rounded-xl text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-900 hover:text-stone-900 dark:hover:text-stone-100 transition-colors cursor-pointer group"
@@ -163,7 +157,7 @@ export default function SideNav({
             <span className="hidden xl:inline text-[15px] font-medium tracking-tight">
               Paket Harga
             </span>
-          </button>
+          </button> */}
 
           {/* 6. FAQ (DM Chat) */}
           <button
