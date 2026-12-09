@@ -1,6 +1,6 @@
 "use client";
 
-import { contact, socialMedia } from "@/data/data";
+import { contact } from "@/data/data";
 import { MapPin } from "lucide-react";
 
 export default function IGFooter() {

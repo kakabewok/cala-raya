@@ -6,7 +6,6 @@ import {
   Grid3X3,
   Film,
   MessageSquareHeart,
-  BadgePercent,
   HelpCircle,
   Send,
 } from "lucide-react";
