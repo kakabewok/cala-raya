@@ -13,35 +13,71 @@ const EventInfo = () => {
   const lineRef = useRef<HTMLDivElement | null>(null);
 
   const generateGoogleCalendarUrl = (rundown: Rundown): string => {
-    const date = rundown.date;
-    const startTime = rundown.start_time;
-    const endTime = rundown.end_time || startTime;
+    const dateObj = DateTime.fromJSDate(rundown.date as unknown as Date, { zone: 'Asia/Jakarta' });
+    const date = dateObj.toFormat('yyyy-LL-dd');
 
-    const startDateTimeISO = `${date}T${startTime}`;
-    const endDateTimeISO = `${date}T${endTime}`;
+    const startTimeObj = DateTime.fromJSDate(rundown.start_time as unknown as Date, { zone: 'UTC' });
+    const endTimeObj = DateTime.fromJSDate((rundown.end_time || rundown.start_time) as unknown as Date, { zone: 'UTC' });
 
-    const start = DateTime.fromISO(startDateTimeISO)
+    const startTime = startTimeObj.toFormat('HH:mm:ss'); // "15:00:00" ✅
+    const endTime = endTimeObj.toFormat('HH:mm:ss');     // "16:00:00" ✅
+
+    const start = DateTime.fromISO(`${date}T${startTime}`, { zone: 'Asia/Jakarta' })
       .toUTC()
       .toFormat("yyyyLLdd'T'HHmmss'Z'");
-    const end = DateTime.fromISO(endDateTimeISO)
+
+    const end = DateTime.fromISO(`${date}T${endTime}`, { zone: 'Asia/Jakarta' })
       .toUTC()
       .toFormat("yyyyLLdd'T'HHmmss'Z'");
+
+    console.log('date:', date, '| startTime:', startTime, '| endTime:', endTime);
+    console.log('start formatted:', start);
+    console.log('end formatted:', end);
 
     const eventTitle = data?.event_title || "Wedding Event";
     const location = rundown.location || "-";
-    const rundownTitle = `(${rundown.title})` || ``;
+    const rundownTitle = rundown.title ? `(${rundown.title})` : '';
     const description = `${eventTitle} will be held at ${location} ${rundownTitle}`;
 
-    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-      eventTitle
-    )}&dates=${start}/${end}&details=${encodeURIComponent(
-      description
-    )}&location=${encodeURIComponent(
-      rundown.location_url || ""
-    )}&ctz=Asia/Jakarta`;
-
-    return googleCalendarUrl;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(eventTitle)}` +
+      `&dates=${start}/${end}` +
+      `&details=${encodeURIComponent(description)}` +
+      `&location=${encodeURIComponent(rundown.location_url || '')}` +
+      `&ctz=Asia/Jakarta`;
   };
+
+  // old
+  // const generateGoogleCalendarUrl = (rundown: Rundown): string => {
+  //   const date = rundown.date;
+  //   const startTime = rundown.start_time;
+  //   const endTime = rundown.end_time || startTime;
+
+  //   const startDateTimeISO = `${date}T${startTime}`;
+  //   const endDateTimeISO = `${date}T${endTime}`;
+
+  //   const start = DateTime.fromISO(startDateTimeISO)
+  //     .toUTC()
+  //     .toFormat("yyyyLLdd'T'HHmmss'Z'");
+  //   const end = DateTime.fromISO(endDateTimeISO)
+  //     .toUTC()
+  //     .toFormat("yyyyLLdd'T'HHmmss'Z'");
+
+  //   const eventTitle = data?.event_title || "Wedding Event";
+  //   const location = rundown.location || "-";
+  //   const rundownTitle = `(${rundown.title})` || ``;
+  //   const description = `${eventTitle} will be held at ${location} ${rundownTitle}`;
+
+  //   const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+  //     eventTitle
+  //   )}&dates=${start}/${end}&details=${encodeURIComponent(
+  //     description
+  //   )}&location=${encodeURIComponent(
+  //     rundown.location_url || ""
+  //   )}&ctz=Asia/Jakarta`;
+
+  //   return googleCalendarUrl;
+  // };
 
   const { scrollYProgress: lineScrollY } = useScroll({
     target: lineRef,
@@ -139,7 +175,8 @@ const EventInfo = () => {
           <div
             className={`${nyghtSerif.className} flex flex-col gap-2 text-neutral-800`}
           >
-            <div className="text-base font-normal">{data?.location}</div>
+            <div className="text-base font-normal">{data?.rundowns?.[0].location}</div>
+            <div className="text-[9px] font-light">{data?.rundowns?.[0].location_detail ? data?.rundowns?.[0].location_detail : ""}</div>
             <div className="cursor-pointer relative inline-flex items-center justify-center font-light overflow-visible px-4 py-[10px] text-xs w-36">
               <div className="absolute inset-0 overflow-hidden w-36">
                 <svg
@@ -161,7 +198,7 @@ const EventInfo = () => {
                 </svg>
               </div>
               <Link
-                href={data?.location_url || "#"}
+                href={data?.rundowns?.[0].location_url || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative text-neutral-800"
